@@ -995,7 +995,8 @@ class time:
         tz = None
         if len(results) >= 7:
             offset_hh = results[5]
-            multiplier = -1 if offset_hh < 0 else 1
+            # Take the sign from the string: int("-00") is 0, so "-00:30" would lose it
+            multiplier = -1 if offset_string[0] == "-" else 1
             offset_mm = results[6] * multiplier
             offset_ss = (results[7] if len(results) >= 8 else 0) * multiplier
             offset_us = (results[8] if len(results) >= 9 else 0) * multiplier

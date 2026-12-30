@@ -1021,6 +1021,7 @@ class TestDateTime(TestDate):
             timezone.utc,
             timezone(timedelta(hours=-5)),
             timezone(timedelta(hours=2)),
+            timezone(timedelta(minutes=-30)),
         ]
 
         dts = [
